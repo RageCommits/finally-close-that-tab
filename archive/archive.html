@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finally Close That Tab - Archive</title>
+  <link rel="stylesheet" href="archive.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div>
+        <h1>Archived Tabs</h1>
+        <span id="archiveCount" class="archive-count"></span>
+      </div>
+      <button id="settingsBtn" class="icon-btn" title="Settings">
+        ⚙️
+      </button>
+    </header>
+
+    <!-- Recently Archived Strip -->
+    <div id="recentStrip" class="recent-strip" style="display: none;">
+      <div class="recent-header">
+        <h3>Recently Archived (Last 24h)</h3>
+        <button id="restoreAllBtn" class="btn-secondary">Restore All</button>
+      </div>
+      <div id="recentList" class="recent-list"></div>
+    </div>
+
+    <!-- Intent Filters -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="code">Code</button>
+      <button class="filter-btn" data-filter="docs">Docs</button>
+      <button class="filter-btn" data-filter="sheets">Sheets</button>
+      <button class="filter-btn" data-filter="design">Design</button>
+      <button class="filter-btn" data-filter="entertainment">Entertainment</button>
+      <button class="filter-btn" data-filter="ai">AI</button>
+      <button class="filter-btn" data-filter="devtools">Dev Tools</button>
+      <button class="filter-btn" data-filter="shopping">Shopping</button>
+      <button class="filter-btn" data-filter="read">Read</button>
+      <button class="filter-btn" data-filter="general">General</button>
+    </div>
+
+    <!-- Archive Actions -->
+    <div id="archiveActions" class="archive-actions" style="display: none;">
+      <div class="selection-controls">
+        <label class="checkbox-label">
+          <input type="checkbox" id="selectAllCheckbox">
+          <span>Select All</span>
+        </label>
+        <button id="restoreSelectedBtn" class="btn-secondary-small" style="display: none;">
+          ↩️ Restore Selected (<span id="selectedCountRestore">0</span>)
+        </button>
+        <button id="deleteSelectedBtn" class="btn-danger-small" style="display: none;">
+          🗑️ Delete Selected (<span id="selectedCount">0</span>)
+        </button>
+      </div>
+      <div class="right-controls">
+        <div class="search-controls">
+          <input type="text" id="searchInput" placeholder="Search tabs..." class="search-input">
+          <button id="clearSearchBtn" class="btn-icon-small" style="display: none;" title="Clear search">✕</button>
+        </div>
+        <button id="deleteAllBtn" class="btn-danger-small">
+          🗑️ Delete All
+        </button>
+      </div>
+    </div>
+
+    <!-- Two-Column Layout -->
+    <div class="archive-grid">
+      <!-- Came Back To Column -->
+      <div class="archive-column">
+        <h2 class="column-header">Came Back To</h2>
+        <div id="cameBackToList" class="archive-list"></div>
+      </div>
+
+      <!-- Forgotten Column -->
+      <div class="archive-column">
+        <h2 class="column-header">Forgotten</h2>
+        <div id="forgottenList" class="archive-list"></div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="empty-state" style="display: none;">
+      <p>No archived tabs yet.</p>
+      <p class="empty-subtext">Tabs older than your aging threshold will appear here automatically.</p>
+    </div>
+  </div>
+
+  <script type="module" src="archive.js"></script>
+</body>
+</html>

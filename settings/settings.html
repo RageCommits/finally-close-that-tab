@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - Finally Close That Tab</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Settings</h1>
+    </header>
+
+    <form id="settingsForm" class="settings-form">
+      <!-- Archive Threshold -->
+      <div class="setting-group">
+        <label class="setting-label">Archive tabs older than:</label>
+        <div class="setting-control">
+          <div class="input-group">
+            <input type="number" id="agingThresholdValue" min="1" class="input-number" required>
+            <select id="agingThresholdUnit" class="select-unit">
+              <option value="minutes">minutes</option>
+              <option value="hours">hours</option>
+              <option value="days">days</option>
+            </select>
+          </div>
+          <small id="agingThresholdHint" class="setting-hint">Range: 1-60 minutes</small>
+        </div>
+      </div>
+
+      <!-- Aging Cycle -->
+      <div class="setting-group">
+        <label class="setting-label" for="agingCycleHours">Run aging cycle every (hours):</label>
+        <div class="setting-control">
+          <input type="number" id="agingCycleHours" min="1" max="24" class="input-full" required>
+          <small class="setting-hint">Range: 1-24 hours</small>
+        </div>
+      </div>
+
+      <!-- Weekly Digest -->
+      <div class="setting-group">
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-label">Enable weekly digest notifications</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="weeklyDigestEnabled">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div id="digestSchedule" class="digest-schedule" style="display: none;">
+          <div class="schedule-inputs">
+            <select id="weeklyDigestDay" class="select-inline">
+              <option value="0">Sunday</option>
+              <option value="1">Monday</option>
+              <option value="2">Tuesday</option>
+              <option value="3">Wednesday</option>
+              <option value="4">Thursday</option>
+              <option value="5">Friday</option>
+              <option value="6">Saturday</option>
+            </select>
+            <span class="schedule-text">at</span>
+            <select id="weeklyDigestHour" class="select-inline">
+              <option value="0">12 AM</option>
+              <option value="1">1 AM</option>
+              <option value="2">2 AM</option>
+              <option value="3">3 AM</option>
+              <option value="4">4 AM</option>
+              <option value="5">5 AM</option>
+              <option value="6">6 AM</option>
+              <option value="7">7 AM</option>
+              <option value="8">8 AM</option>
+              <option value="9">9 AM</option>
+              <option value="10">10 AM</option>
+              <option value="11">11 AM</option>
+              <option value="12">12 PM</option>
+              <option value="13">1 PM</option>
+              <option value="14">2 PM</option>
+              <option value="15">3 PM</option>
+              <option value="16">4 PM</option>
+              <option value="17">5 PM</option>
+              <option value="18">6 PM</option>
+              <option value="19">7 PM</option>
+              <option value="20">8 PM</option>
+              <option value="21">9 PM</option>
+              <option value="22">10 PM</option>
+              <option value="23">11 PM</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Restore to Original Window -->
+      <div class="setting-group">
+        <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-label">Restore tabs to their original window</div>
+            <small class="setting-hint">When enabled, restored tabs open in the window they were archived from</small>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="restoreToOriginalWindow">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Auto-delete -->
+      <div class="setting-group">
+        <label class="setting-label" for="archiveRetentionDays">Auto-delete archived tabs after (days):</label>
+        <div class="setting-control">
+          <select id="archiveRetentionDays" class="select-full">
+            <option value="0">Never delete</option>
+            <option value="30">30 days</option>
+            <option value="60">60 days</option>
+            <option value="90">90 days (recommended)</option>
+            <option value="180">180 days (6 months)</option>
+            <option value="365">365 days (1 year)</option>
+          </select>
+          <small class="setting-hint">Archived tabs older than this will be automatically deleted</small>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-primary">Save Settings</button>
+        <button type="button" id="cancelBtn" class="btn-secondary">Cancel</button>
+      </div>
+
+      <div id="saveMessage" class="save-message" style="display: none;">
+        ✓ Settings saved successfully
+      </div>
+    </form>
+  </div>
+
+  <script type="module" src="settings.js"></script>
+</body>
+</html>

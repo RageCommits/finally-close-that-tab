@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finally Close That Tab</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <header class="header">
+      <h1>Finally Close That Tab</h1>
+      <button id="settingsBtn" class="settings-btn" title="Settings">⚙️</button>
+    </header>
+
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-label">Active Tabs</div>
+        <div id="activeCount" class="stat-value">-</div>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-label">Archived This Week</div>
+        <div id="archivedCount" class="stat-value">-</div>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-label">Avg. Dwell Time</div>
+        <div id="avgDwell" class="stat-value">-</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="viewArchiveBtn" class="btn-primary">View Archive</button>
+      <button id="runAgingBtn" class="btn-secondary">Run Aging Cycle Now</button>
+    </div>
+
+    <footer class="footer">
+      <small>Tabs are archived after <span id="thresholdDays">7 days</span></small>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
